@@ -1,0 +1,39 @@
+"""Requirements for medical imaging AI platform."""
+
+# Core ML/AI
+torch>=2.0.0
+numpy>=1.23.0
+scipy>=1.10.0
+
+# DICOM handling
+pydicom>=2.4.0
+
+# Configuration and logging
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# MLOps
+mlflow>=2.0.0
+
+# Orchestration and agents
+# NOTE: For production LangGraph integration:
+# langgraph>=0.0.5
+# langchain>=0.1.0
+
+# Optional: LLM support
+# openai>=1.0.0
+# anthropic>=0.7.0
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Type checking and linting
+mypy>=1.0.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Web framework (for future API layer)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.0.0

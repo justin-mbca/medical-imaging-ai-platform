@@ -1,0 +1,36 @@
+"""Docker Compose configuration for medical imaging AI platform."""
+
+version: '3.8'
+
+services:
+  medical-imaging-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medical-imaging-ai
+    environment:
+      ENVIRONMENT: production
+      AUDIT_LOG_PATH: /app/logs/audit.log
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+    ports:
+      - "8000:8000"  # Future: FastAPI endpoint
+    networks:
+      - medical-ai-network
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: mlflow-server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlflow
+    networks:
+      - medical-ai-network
+    command: mlflow server --host 0.0.0.0 --backend-store-uri sqlite:///mlflow/mlflow.db --default-artifact-root /mlflow/artifacts
+
+networks:
+  medical-ai-network:
+    driver: bridge
